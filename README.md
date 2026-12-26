@@ -1,16 +1,24 @@
-# HLML Studio 0.12
+# HLML Studio 0.12.1
 
-An unofficial single-player launcher for **Hard Landing** on Windows x64. Requires .NET Framework 4.8 and your own compatible licensed copy of the game. The launcher applies changes in memory for the current session.
+An unofficial single-player launcher for **Hard Landing**. Requires Windows x64, .NET Framework 4.8 and your own compatible licensed copy of the game. HLML applies changes in memory for the current session.
 
-**[Download HLML-Studio-0.12.zip](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12/HLML-Studio-0.12.zip)** · [All releases](https://github.com/bobobebra/HLML-Studio/releases)
+**[Download HLML-Studio-0.12.1.zip](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12.1/HLML-Studio-0.12.1.zip)** · [Changelog](CHANGELOG.md) · [All releases](https://github.com/bobobebra/HLML-Studio/releases)
+
+Version 0.12.1 steadies the base of sustained fires and softens the transition from flame to smoke. High volumetric quality is enabled by default.
 
 ## Install and play
 
-1. Close Hard Landing. Download **HLML-Studio-0.12.zip** under release **Assets**. GitHub’s automatic source archives contain documentation only.
-2. Right-click the ZIP, choose **Extract All**, and select a new writable folder outside the game directory. Keep all extracted files together.
-3. Run **HLML.exe**. Select **Game location** and browse to your own **HardLanding.exe**.
-4. Choose **Check installation**. If the check fails, open the log and check the game version before continuing.
-5. Choose the features you want and select **Launch modded**. For Response Control, enable **Emergency Services** in the game and try a mainland crash in single-player.
+1. Close Hard Landing and HLML. Download **HLML-Studio-0.12.1.zip** from the release **Assets**. GitHub’s automatic source archives contain only the repository documentation.
+2. Right-click the ZIP, select **Extract All** and choose a new writable folder outside the game directory. Keep all extracted files together.
+3. Open **HLML.exe** from the extracted folder. If the launcher has not already linked your game, choose **Game location** and select your installed **HardLanding.exe**.
+4. Choose **Check installation** to check compatibility and compile the shaders without starting gameplay. If the check fails, choose **Open log** and confirm the selected game build is supported.
+5. Choose the features you want, then select **Launch modded**. To see the flame changes, keep **Enhanced Explosions** enabled and look at sustained fires after the initial blast. For Response Control, enable **Emergency Services** in the game and try a mainland crash in single-player.
+
+## Upgrade from 0.12
+
+Extract the new ZIP into a separate folder. Keep your previous folder as a backup. Launch the new **HLML.exe** and confirm the menu displays **0.12.1**. The launcher can reuse your previous game location.
+
+To keep your custom settings, close both launchers and copy **Studio.ini** and **Mods/ResponseControl.ini** from the old folder to the matching locations in the new one. To keep a custom aircraft, open the old **Aircraft/Active.hlplane** in Aircraft Studio and choose **Save and return**. Copying Studio.ini also preserves your previous quality setting. To use High, open **Enhanced Explosions → Configure → Volumetric smoke and fire** and select **High**.
 
 ## Enhanced Explosions
 
@@ -45,18 +53,19 @@ Aircraft Studio accepts .hlplane and Wavefront OBJ files. Keep the referenced MT
 
 Unlimited Speed lets you adjust throttle beyond 100%. Aircraft Studio and Unlimited Speed start off. Response Control, Smarter NPC AI and Enhanced Explosions start on.
 
-## Update or remove
+## Play original or remove HLML
 
-Extract each update into a fresh folder. Keep your old folder until you have saved any custom aircraft and settings. To play without the launcher, exit the game and start HardLanding.exe normally. To remove Studio, save your custom files and delete its folder. The saved game path remains in %LOCALAPPDATA%\HLML\GamePath-0.12.txt. In-game saves and imported artwork persist.
+To play without the launcher, exit the game and start HardLanding.exe normally. To remove Studio, save your custom files and delete its folder. The saved game path remains in %LOCALAPPDATA%\HLML\GamePath-0.12.1.txt. In-game saves and imported artwork persist.
 
 For support, include the game version, feature settings and relevant log lines. Remove private paths and license details before sharing. Never upload the game executable or license files.
 
 ## Package verification
 
-SHA-256 for HLML-Studio-0.12.zip
+SHA-256 for HLML-Studio-0.12.1.zip
 
-    875CA08BD27F0FA01D694E8E27E548972349EC17D1524964DC9A4F924E1CA20F
+    2BCA6FAEDEB0A7648C803D2D95CBAB39047A470FE2A72B434C92105D8AF8A067
 
 Includes Harmony and its license in Harmony-LICENSE.txt. No game files are bundled.
+
 
 
