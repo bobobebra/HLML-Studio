@@ -59,6 +59,20 @@ To play without the launcher, exit the game and start HardLanding.exe normally. 
 
 For support, include the game version, feature settings and relevant log lines. Remove private paths and license details before sharing. Never upload the game executable or license files.
 
+## Build from source
+
+[Download the 0.12.1 source bundle](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12.1/HLML-Studio-0.12.1-Source.zip) or clone this repository. The original v0.12.1 tag predates source publication, so its automatic GitHub archives contain only documentation.
+
+On Windows x64 with .NET Framework 4.8 and PowerShell 7, open PowerShell in the extracted project folder and run the following command.
+
+~~~powershell
+& .\Source\Build.ps1
+~~~
+
+The build creates HLML.exe in the project folder. [BUILD.txt](BUILD.txt) covers offline tests and packaging. The project includes the Harmony binary and [its license](Harmony-LICENSE.txt). Game files are excluded.
+
+The source defaults to Kestrel. To match the player release, open Aurora-LX.hlplane in Aircraft Studio, leave Custom aircraft unchecked and select Save and return.
+
 ## Package verification
 
 SHA-256 for HLML-Studio-0.12.1.zip
@@ -66,6 +80,3 @@ SHA-256 for HLML-Studio-0.12.1.zip
     2BCA6FAEDEB0A7648C803D2D95CBAB39047A470FE2A72B434C92105D8AF8A067
 
 Includes Harmony and its license in Harmony-LICENSE.txt. No game files are bundled.
-
-
-

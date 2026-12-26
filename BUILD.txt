@@ -1,0 +1,10 @@
+﻿HLML Studio 0.12.1 source
+Extract in a writable folder on Windows x64 with .NET Framework 4.8 and PowerShell 7. Build from the extracted folder.
+
+& .\Source\Build.ps1
+
+Run all synthetic tests and audit a test export without the game. The staging folder must be new and outside the source tree.
+
+& .\Test-HLML.ps1 -SourceRoot $PWD.Path -Stage (Join-Path (Split-Path $PWD.Path) ([guid]::NewGuid().ToString('N')))
+
+Use Share ZIP for a distributable player archive. Keep the Harmony license with 0Harmony.dll.

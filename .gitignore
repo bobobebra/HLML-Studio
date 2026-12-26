@@ -1,0 +1,8 @@
+*.exe
+*.log
+*.zip
+*.pdb
+Backups/
+*.graphics
+*.problem
+*.key
