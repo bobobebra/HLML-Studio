@@ -97,7 +97,7 @@ namespace HLML {
     static void FeedSmoke(Burst b,ref int budget){
       float f=Math.Min(1,Math.Max(0,(b.Age-.18f)/3.37f));
       float scale=tuning.Values[3]*.01f*(.36f+.64f*Math.Min(1,b.Size/42))*tuning.Values[4]*.01f;
-      int due=(int)(scale*69*(1.55f*f-.55f*f*f));
+      int due=(int)(scale*54*(1.55f*f-.55f*f*f));
       int countNow=Math.Min(8,Math.Min(budget,due-b.SmokeSent));
       b.SmokeSent=due;
       if(countNow<=0)return;
@@ -107,11 +107,11 @@ namespace HLML {
         var origin=b.Center+b.Drift*(1-(float)Math.Exp(-1.6*t))*.62f;
         for(int i=0;i<countNow;i++,budget--){
           var radial=Radial((due-i)*2.39996f+t*1.6f);
-          float lift=(float)Math.Sqrt(t)*r*.58f;
+          float lift=(float)Math.Sqrt(t)*r*.42f;
           var point=origin+Vector3.UnitY*lift*b.Range(.68f,1.06f)+radial*r*b.Range(.06f,.34f);
           float shade=b.Range(.024f,.074f)*(1+t*.23f);
-          puff(0,point,Vector3.UnitY*r*b.Range(.18f,.44f)+radial*.14f*r,r*b.Range(.13f,.24f),r*.089f,
-            b.Range(5.5f,10f),.67f-t*.08f,new Vector3(shade,shade*.94f,shade*.89f),1.12f,4.5f,Math.Max(0,.42f-.53f*t),.74f);
+          puff(0,point,Vector3.UnitY*r*b.Range(.12f,.29f)+radial*.14f*r,r*b.Range(.13f,.24f),r*.089f,
+            b.Range(3.6f,6.3f),.67f-t*.08f,new Vector3(shade,shade*.94f,shade*.89f),1.12f,4.5f,Math.Max(0,.42f-.53f*t),.74f);
         }
       }finally{randomState.SetValue(null,rng);last.SetValue(null,previous);}
     }
@@ -127,7 +127,7 @@ namespace HLML {
         var origin=b.Center+b.Drift*(1-(float)Math.Exp(-1.6*t))*.62f;
         if(stage==0){
           // A short incandescent core surrounded by asymmetric expanding lobes.
-          puff(0,origin,b.Drift,.30f*r,.85f*r,.32f,.94f,new Vector3(.09f,.055f,.03f),2,3,1.22f,3.8f);budget--;
+          puff(0,origin,b.Drift,.42f*r,1.05f*r,.49f,.94f,new Vector3(.09f,.055f,.03f),2,3,1.22f,3.8f);budget--;
           int sparks=Math.Min((int)(amount*72*tuning.Values[5]/100f),Math.Max(0,budget-(int)(amount*20)));
           for(int i=0;i<sparks&&budget>0;i++,budget--){
             var dir=Vector3.Normalize(Radial(b.Range(0,6.2832f))+up*b.Range(.08f,1.6f));
@@ -140,10 +140,10 @@ namespace HLML {
           for(int i=0;i<n&&budget>0;i++,budget--){
             var radial=Radial(i*2.39996f+stage*.84f);
             var axis=radial*b.Range(.45f,1)+up*b.Range(.1f,1.05f);
-            var point=origin+axis*r*(.09f+t*.42f)+up*r*t*.23f;
-            float heat=b.Range(.94f,1.15f)-.27f*t;
-            puff(0,point,b.Drift*.45f+axis*r*b.Range(.35f,.86f),r*b.Range(.09f,.19f),r*.15f,
-              b.Range(2.2f,4.4f),.86f,new Vector3(.042f,.035f,.031f),1.85f,4,heat,heat/b.Range(.52f,1.38f));
+            var point=origin+axis*r*(.12f+t*.55f)+up*r*t*.23f;
+            float heat=b.Range(1.05f,1.26f)-.27f*t;
+            puff(0,point,b.Drift*.45f+axis*r*b.Range(.35f,.86f),r*b.Range(.12f,.23f),r*.18f,
+              b.Range(2.2f,4.4f),.86f,new Vector3(.042f,.035f,.031f),1.85f,4,heat,heat/b.Range(.80f,1.72f));
           }
         }
         if(stage==1&&NearSurface(b)){

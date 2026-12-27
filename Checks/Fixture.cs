@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO; using System.Reflection.Emit;
 using System.Drawing;
 using System.Reflection;
@@ -404,7 +404,18 @@ public class Fixture {
     Console.WriteLine("Passed multi-material OBJ, negative UVs, custom texture, portable save, reset, projection, runtime mesh colors and index budget.");
     Console.WriteLine("Passed 9 builder/mode combinations, weight and index checks, slot and online filters, file round trip, negative and invalid face indices.");
  }
- public static int Main(){try{Run();FeatureTests();ResponseTests();RenderTests();RoadTests();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+ static void FlameTests(){
+   var up=Vector3.UnitY;
+   Host.SteadyFlame(0,1,.4f,1,up);
+   Assert(Host.SteadyFlame(0,1,.4f,1,up*3)==up,"paused flame");
+   var a=Host.SteadyFlame(0,1,.4f,1.1f,up*3);
+   Assert(a.Y>1&&a.Y<2,"damped flame");
+   Assert(Host.SteadyFlame(0,1,.4f,0,up*3)==up*3,"rewind");
+   Assert(Host.SteadyFlame(0,2,.4f,.1f,up)==up,"new source");
+   Assert(Host.SteadyFlame(-1,2,.4f,.1f,up)==up,"invalid slot");
+ }
+ public static int Main(){try{FlameTests();Run();FeatureTests();ResponseTests();RenderTests();RoadTests();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
 }
+
 
 

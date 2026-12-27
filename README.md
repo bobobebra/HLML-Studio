@@ -1,22 +1,22 @@
-# HLML Studio 0.12.1
+# HLML Studio 0.12.2
 
 An unofficial single-player launcher for **Hard Landing**. Requires Windows x64, .NET Framework 4.8 and your own compatible licensed copy of the game. HLML applies changes in memory for the current session.
 
-**[Download HLML-Studio-0.12.1.zip](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12.1/HLML-Studio-0.12.1.zip)** · [Changelog](CHANGELOG.md) · [All releases](https://github.com/bobobebra/HLML-Studio/releases)
+**[Download HLML-Studio-0.12.2.zip](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12.2/HLML-Studio-0.12.2.zip)** · [Changelog](CHANGELOG.md) · [All releases](https://github.com/bobobebra/HLML-Studio/releases)
 
-Version 0.12.1 steadies the base of sustained fires and softens the transition from flame to smoke. High volumetric quality is enabled by default.
+Version 0.12.2 brings wider, slower-burning fires, larger explosions, shorter added smoke trails and warm light on nearby visible surfaces. High volumetric quality is enabled by default.
 
 ## Install and play
 
-1. Close Hard Landing and HLML. Download **HLML-Studio-0.12.1.zip** from the release **Assets**. GitHub’s automatic source archives contain only the repository documentation.
+1. Close Hard Landing and HLML. Download **HLML-Studio-0.12.2.zip** from the release **Assets**. Choose the player ZIP for the ready-to-run launcher.
 2. Right-click the ZIP, select **Extract All** and choose a new writable folder outside the game directory. Keep all extracted files together.
 3. Open **HLML.exe** from the extracted folder. If the launcher has not already linked your game, choose **Game location** and select your installed **HardLanding.exe**.
 4. Choose **Check installation** to check compatibility and compile the shaders without starting gameplay. If the check fails, choose **Open log** and confirm the selected game build is supported.
 5. Choose the features you want, then select **Launch modded**. To see the flame changes, keep **Enhanced Explosions** enabled and look at sustained fires after the initial blast. For Response Control, enable **Emergency Services** in the game and try a mainland crash in single-player.
 
-## Upgrade from 0.12
+## Upgrade from 0.12.1
 
-Extract the new ZIP into a separate folder. Keep your previous folder as a backup. Launch the new **HLML.exe** and confirm the menu displays **0.12.1**. The launcher can reuse your previous game location.
+Extract the new ZIP into a separate folder. Keep your previous folder as a backup. Launch the new **HLML.exe** and confirm the menu displays **0.12.2**. The launcher can reuse your previous game location.
 
 To keep your custom settings, close both launchers and copy **Studio.ini** and **Mods/ResponseControl.ini** from the old folder to the matching locations in the new one. To keep a custom aircraft, open the old **Aircraft/Active.hlplane** in Aircraft Studio and choose **Save and return**. Copying Studio.ini also preserves your previous quality setting. To use High, open **Enhanced Explosions → Configure → Volumetric smoke and fire** and select **High**.
 
@@ -55,13 +55,13 @@ Unlimited Speed lets you adjust throttle beyond 100%. Aircraft Studio and Unlimi
 
 ## Play original or remove HLML
 
-To play without the launcher, exit the game and start HardLanding.exe normally. To remove Studio, save your custom files and delete its folder. The saved game path remains in %LOCALAPPDATA%\HLML\GamePath-0.12.1.txt. In-game saves and imported artwork persist.
+To play without the launcher, exit the game and start HardLanding.exe normally. To remove Studio, save your custom files and delete its folder. The saved game path remains in %LOCALAPPDATA%\HLML\GamePath-0.12.2.txt. In-game saves and imported artwork persist.
 
 For support, include the game version, feature settings and relevant log lines. Remove private paths and license details before sharing. Never upload the game executable or license files.
 
 ## Build from source
 
-[Download the 0.12.1 source bundle](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12.1/HLML-Studio-0.12.1-Source.zip) or clone this repository. The original v0.12.1 tag predates source publication, so its automatic GitHub archives contain only documentation.
+[Download the 0.12.2 source bundle](https://github.com/bobobebra/HLML-Studio/releases/download/v0.12.2/HLML-Studio-0.12.2-Source.zip) or clone this repository. The v0.12.2 tag includes the source and offline checks.
 
 On Windows x64 with .NET Framework 4.8 and PowerShell 7, open PowerShell in the extracted project folder and run the following command.
 
@@ -75,8 +75,8 @@ The source defaults to Kestrel. To match the player release, open Aurora-LX.hlpl
 
 ## Package verification
 
-SHA-256 for HLML-Studio-0.12.1.zip
+SHA-256 for HLML-Studio-0.12.2.zip
 
-    2BCA6FAEDEB0A7648C803D2D95CBAB39047A470FE2A72B434C92105D8AF8A067
+    65AA4B5B1B9DAA1CFD03119AF6A976D3223FA5CF0472ED66A82878FB623C0E9B
 
 Includes Harmony and its license in Harmony-LICENSE.txt. No game files are bundled.

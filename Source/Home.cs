@@ -16,7 +16,7 @@ namespace HLML {
       Setup("HLML   /   Hard Landing",720,748);
       TextAt(this,"HLML",26,13,116,48,23,aqua,true);
       TextAt(this,"Hard Landing",144,20,245,34,14,white,true);
-      TextAt(this,"STUDIO   /   0.12.1",562,21,130,32,10,muted,true).TextAlign=ContentAlignment.MiddleRight;
+      TextAt(this,"STUDIO   /   0.12.2",562,21,130,32,10,muted,true).TextAlign=ContentAlignment.MiddleRight;
       Card(3,76,"Response Control",delegate{return new DispatchWindow();});
       Card(4,173,"Enhanced Explosions",delegate{return new TuneWindow(true);});
       Card(1,270,"Smarter NPC AI",delegate{return new TuneWindow(false);});

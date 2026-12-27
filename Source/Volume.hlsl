@@ -13,7 +13,7 @@ PP HLVolumeVS(VP_ instance, out nointerpolation float3 origin : TEXCOORD4) {
         float width=max(instance.a.w,.01)*1.48;
         float height=max(length(axis)*.54,width*.75);
         float h=length(float2(dot(vertical,axis)*.54,width*dot(Nrm(axis),view)));
-        o.w=mid+side*width*o.t.x+vertical*max(h,height*.55)*o.t.y;
+        o.w=mid+side*width*o.t.x+vertical*max(h,max(height*.55,width*.97))*o.t.y;
         o.pos=mul(float4(o.w,1),VP);
     }
     return o;
@@ -52,10 +52,22 @@ float4 HLVolumePS(PP i,nointerpolation float3 origin:TEXCOORD4):SV_Target {
     float surface=Dist((int2)(i.pos.xy*Ext.w));
     float low=max(-extent,(.05-viewDist)*speed/width-offset);
     float high=min(extent,(surface-viewDist)*speed/width-offset);
-    if(high<=low)discard;
-    float fade=smoothstep(.15,1.65,(viewDist-.35)/R)*saturate(i.b.y);
+
+    float fade=smoothstep(.10,flame?1.12:1.65,(viewDist-.35)/R)*saturate(i.b.y);
     if(fade<.003)discard;
     float haze=1-Haze(ray,viewDist);
+    // Premultiplied additive light at the visible opaque hit, behind the flame.
+    // Fade inside the proxy so no quad edge can show up on the fuselage.
+    float3 spill=0;
+    if((plume||burst)&&surface<1e7){
+        float3 delta=Cam.xyz+ray*surface-mid;
+        float reach=R*1.40;
+        float att=saturate(1-dot(delta,delta)/(reach*reach));
+        float pulse=burst?1.65*(1-smoothstep(.1,1.65,i.b.x)):.36+.026*sin(i.b.x*2.7+seed*31);
+        float edge=1-smoothstep(.78,.99,max(abs(i.t.x),abs(i.t.y)));
+        spill=float3(1,.275,.047)*att*att*pulse*fade*edge*haze;
+    }
+    if(high<=low){ if(spill.r<.001)discard; return float4(spill,0); }
     float3 sky=SkyBase(Nrm(float3(ray.x,max(ray.y,0)+.015,ray.z)));
     float3 baseCol=flame?float3(.058,.041,.035):max(i.c.rgb,.008);
     float heat=flame?1:saturate(i.b.z);
@@ -75,12 +87,12 @@ float4 HLVolumePS(PP i,nointerpolation float3 origin:TEXCOORD4):SV_Target {
     float t=low+stepLen*(.46+.08*jitter);
     float transmission=1;
     float3 sum=0;
-    float3 windOffset=float3(seed*37,seed*71-Cam.w*(flame?2.45:.27+heat*.66),seed*13);
+    float3 windOffset=float3(seed*37,seed*71-Cam.w*(flame?.86:.22+heat*.38),seed*13);
     float age=burst?i.b.x:0;
-    float3 flow=seed*float3(23,47,19)-axis*Cam.w*.95;
+    float3 flow=seed*float3(23,47,19)-axis*age*.64;
     // Keep elapsed time independent of the moving wind axis. Otherwise a
     // small change of direction can jump several noise cells late in a flight.
-    float3 columnOffset=seed*float3(23,47,19)-float3(0,Cam.w*(1.07+.28*seed),0);
+    float3 columnOffset=seed*float3(23,47,19)-float3(0,i.b.x*(.35+.10*seed),0);
     float3 bend=Nrm(cross(axis,abs(axis.x)<.8?float3(1,0,0):float3(0,0,1)));
     float3 tangent=cross(axis,bend);
     float facing=pow(saturate(dot(ray,SunD.xyz)),5);
@@ -88,7 +100,7 @@ float4 HLVolumePS(PP i,nointerpolation float3 origin:TEXCOORD4):SV_Target {
     [loop] for(int k=0;k<steps;k++,t+=stepLen){
         float3 p=closest+slope*t;
         float3 uv=p*(flame?1.95:1.55)+windOffset;
-        if(plume)uv=columnOffset+float3(dot(p,bend)*3.25,dot(p,axis)*2.12,dot(p,tangent)*3.25);
+        if(plume)uv=columnOffset+float3(dot(p,bend)*3.25,dot(p,axis)*1.78,dot(p,tangent)*3.25);
         if(burst)uv=flow+p*(1.9+age*.48);
         float4 coarse=N34(uv);
         float4 fine=N34(uv.zxy*2.36+1.35*(coarse.xyz-.5)+3.71);
@@ -111,21 +123,21 @@ float4 HLVolumePS(PP i,nointerpolation float3 origin:TEXCOORD4):SV_Target {
             float r=length(q+drift);
             float edge=noise-.5;
             float crown=y-lift*(edge*.36+(fine.x-.5)*.12);
-            float taper=.64-.72*y;
+            float taper=.72-.68*y;
             float sheet=taper-r+edge*(.16+.63*lift)+(detail-.5)*(.065+.21*lift);
-            float burn=smoothstep(-.115,.155,sheet)*(1-smoothstep(.22,.80,crown));
-            float soot=smoothstep(.32,.68,y)*smoothstep(-.22,.28,.54-r+edge*.86);
+            float burn=smoothstep(-.115,.155,sheet)*(1-smoothstep(.33,.90,crown));
+            float soot=smoothstep(.51,.82,y)*smoothstep(-.22,.28,.54-r+edge*.86);
             float rootFade=smoothstep(.006,.075,y);
-            density=rootFade*(burn*1.15+soot*.35*i.c.w)*(1-smoothstep(.52,.98,crown));
-            temp=saturate((.71+.52*sheet-.69*crown+(detail-.5)*.25+(fine.x-.5)*.16)*smoothstep(.0,.45,burn));
+            density=rootFade*(burn*1.34+soot*.29*i.c.w)*(1-smoothstep(.67,.99,crown));
+            temp=saturate((.73+.49*sheet-.57*crown+(detail-.5)*.16+(fine.x-.5)*.16)*smoothstep(.0,.45,burn));
         } else if(burst){
             // A single expanding hot interior. Combustion recedes under a rolling soot shell.
             float3 lobe=p+(coarse.xyz-.5)*.36+(fine.xyz-.5)*.15;
             float body=1-dot(lobe,lobe)+(noise-.53)*.92+(detail-.5)*.30;
-            float cool=smoothstep(.18,1.52,age);
+            float cool=smoothstep(.37,1.92,age);
             float shell=smoothstep(.05,.70,body);
             density=shell*(1.12-.46*cool)*lerp(1,i.c.w,cool);
-            float thermal=.56+.57*body-.35*y+(fine.z-.5)*.59+(detail-.5)*.30;
+            float thermal=.66+.58*body-.32*y+(fine.z-.5)*.59+(detail-.5)*.30;
             temp=saturate(thermal+.24*(1-smoothstep(.01,.20,age))-cool*1.19);
         } else if(flame){
             float3 side=p-axis*dot(p,axis)+(coarse.xyz-.5)*(.13+.37*y);
@@ -156,7 +168,7 @@ float4 HLVolumePS(PP i,nointerpolation float3 origin:TEXCOORD4):SV_Target {
         if(transmission<.022)break;
     }
     float alpha=1-transmission;
-    if(alpha<.003)discard;
-    return float4(lerp(sky*alpha,sum,haze),alpha);
+    if(alpha<.003&&spill.r<.001)discard;
+    return float4(lerp(sky*alpha,sum,haze)+transmission*spill,alpha);
 }
 

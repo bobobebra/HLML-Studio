@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.2](https://github.com/bobobebra/HLML-Studio/releases/tag/v0.12.2) · Cinematic fire and explosions
+
+- Widened sustained fires and slowed flame motion. Direction and height changes are smoothed while the base tracks the wreckage.
+- Enlarged the initial fireball and kept its outer flames hot longer.
+- Shortened the extra smoke trails and added warm, depth-based light to visible surfaces near fires. This effect does not cast shadows.
+
+High quality remains the default. Offline compatibility checks and DirectX 11 shader tests passed at all three quality levels. In-game appearance and performance still need confirmation.
+
 ## [0.12.1](https://github.com/bobobebra/HLML-Studio/releases/tag/v0.12.1) · Sustained fire polish
 
 - Fixed a jitter issue where small wind changes could make the entire flame pattern jump as a flight progressed.

@@ -10,7 +10,7 @@ using System.Text;
 using System.Linq;
 [assembly:AssemblyTitle("HLML Studio")]
 [assembly:AssemblyProduct("Hard Landing Mod Loader")]
-[assembly:AssemblyVersion("0.12.1.0")]
+[assembly:AssemblyVersion("0.12.2.0")]
 
 namespace HLML {
   internal static class Studio {

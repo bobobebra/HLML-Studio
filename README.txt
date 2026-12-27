@@ -1,10 +1,12 @@
-﻿HLML STUDIO  /  0.12.1
+﻿HLML STUDIO  /  0.12.2
 Standalone Windows x64 launcher for Hard Landing · unofficial single-player preview
+
+0.12.2 | Wider sustained fires, slower flame motion, larger blasts and warm depth-based surface glow. Shorter added smoke trails.
 
 QUICK START
 
 1. Extract the complete ZIP into a writable folder of its own. Leave Hard Landing in its original folder. No files need to be installed in the game directory.
-2. Open HLML.exe, choose Game location and select your existing licensed HardLanding.exe. The launcher checks compatibility and remembers only the location in %LOCALAPPDATA%\HLML\GamePath-0.12.1.txt on this PC.
+2. Open HLML.exe, choose Game location and select your existing licensed HardLanding.exe. The launcher checks compatibility and remembers only the location in %LOCALAPPDATA%\HLML\GamePath-0.12.2.txt on this PC.
 3. Check installation inspects the saved configuration and hook locations without starting the game. Close any running game before launching a new session.
 4. Turn on the features you want and choose Launch modded. Response Control, Enhanced Explosions and Smarter NPC AI start on. Each has its own switch. Use the game's own airline editor for stock aircraft. Unlimited Speed and Aircraft Studio start off.
 5. Exit the game before changing launcher switches. Play original runs the game normally. Runtime hooks last only for that game session. The game's own saves and imported artwork persist.
@@ -27,13 +29,13 @@ ENHANCED EXPLOSIONS
 
 Open Enhanced Explosions > Configure > Volumetric smoke and fire. Select a quality level, choose Save and return, then Launch modded. Restart the game after changing quality. The new shaders run on the existing DirectX 11 particle pass. They sample through individual 3D smoke and flame volumes, with view-dependent absorption, animated turbulence and depth clipping. Overlapping volumes still use the game's particle ordering. They do not form a shared fluid simulation. Very small smoke particles, spray, dust and sparks retain the original shading.
 
-High is the default for fresh installs. Version 0.12.1 softens the transition from sustained flames to smoke and stabilizes the flame base as wind changes. Fires use the live fire position and wind direction to anchor the base, and large explosions have a continuous expanding volume that cools into smoke. The additional fields share the existing particle sorting and lighting pass. The original game determines which fire sources remain active.
+High is the default for fresh installs. Version 0.12.2 softens the transition from sustained flames to smoke and stabilizes the flame base as wind changes. Fires use the live fire position and wind direction to anchor the base, and large explosions have a continuous expanding volume that cools into smoke. The additional fields share the existing particle sorting and lighting pass. The original game determines which fire sources remain active.
 
 Balanced uses up to 9 samples per ray. Fast uses up to 6. High uses up to 15. Distant effects use fewer samples. Use Fast or reduce particle density if overlapping plumes slow the game. Off restores original shading and keeps the extra explosion particles. Turn off Enhanced Explosions to disable both changes.
 
 The shader extension compiles in memory against your installed game. No replacement game files or downloaded shader packs are needed. Check installation tests compilation. During a single-player session look in Studio.log for "Volume | D3D11 shader pair created" and "Volume | VPuff and PPuff replacements bound to particle pass". These confirm binding. Fire volumes log entries report when an expanding blast or continuous flame enters the draw list. Check the actual scene for appearance and performance. If shader creation fails, HLML retains the native visuals.
 
-Choose Configure to adjust particle density, smoke volume and spark count. The effect adds a hot core, expanding flame lobes, moving sparks, ground dust for low bursts and a continuous stream of rising smoke over 3.55 seconds. The game controls particle motion, lighting, wind and rendering. Extra effects leave 480 particle slots free. Crowded scenes can show fewer extras. This mod does not change blast damage, debris physics or emergency dispatch.
+Choose Configure to adjust particle density, smoke volume and spark count. The effect adds a hot core, expanding flame lobes, moving sparks, ground dust for low bursts and a continuous stream of rising smoke over 3.55 seconds. Surface glow uses visible depth and does not cast shadows. Extra effects leave 480 particle slots free. Crowded scenes can show fewer extras. This mod does not change blast damage, debris physics or emergency dispatch.
 
 For better performance try density 60, smoke 65 and sparks 50. Smoke or sparks at zero disables that extra layer. Turn the whole card off for the original visuals. Open log shows initial particle counts for early bursts. A positive count confirms emission, not final visibility.
 
@@ -57,7 +59,7 @@ Check installation reads game metadata without running the game. It checks compa
 
 WHAT IS INCLUDED
 
-The launcher requires .NET Framework 4.8 and the supported Windows build of Hard Landing. It uses Harmony 2.3.6. No game executable, game assets, license key, activation installer, graphics injector or ReShade installation is included. Normal game licensing still applies. Select the actual game EXE, not a shortcut. HLML 0.12.1 recognizes two exact builds. Check installation reports the build fingerprint and the number of aircraft slots in BuildCheck.log. Other builds need a new compatibility pass. The launcher does not update, patch or replace the EXE on disk.
+The launcher requires .NET Framework 4.8 and the supported Windows build of Hard Landing. It uses Harmony 2.3.6. No game executable, game assets, license key, activation installer, graphics injector or ReShade installation is included. Normal game licensing still applies. Select the actual game EXE, not a shortcut. HLML 0.12.2 recognizes two exact builds. Check installation reports the build fingerprint and the number of aircraft slots in BuildCheck.log. Other builds need a new compatibility pass. The launcher does not update, patch or replace the EXE on disk.
 
 AIRCRAFT
 

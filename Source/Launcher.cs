@@ -150,7 +150,7 @@ namespace HLML {
       Directory.SetCurrentDirectory(dir);
       journal=Path.Combine(dir,check?"BuildCheck.log":"Studio.log");
       try {
-        Log("HLML Studio 0.12.1 "+(check?"offline inspection":"launcher"));
+        Log("HLML Studio 0.12.2 "+(check?"offline inspection":"launcher"));
         game=Path.GetFullPath(game);
         Assembly app;
         using(var held=File.OpenRead(game)){

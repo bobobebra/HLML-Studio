@@ -11,6 +11,18 @@ namespace HLML {
     static FieldInfo streamData,sortKeys,sortIds,viewOrigin,viewEye,fireList,fireCount,fireSize,fireNode,fireSeed,fireAge;
     static FieldInfo activeBoom,boomRadius,boomPosition,boomAge,boomDuration;
     static MethodInfo spotAt,axisFor,velocityAt;
+    // Smooth only the direction and length. Positions follow the wreck without lag.
+    struct FlameHistory { public float Seed,Age; public int Node; public Vector3 Axis; public bool Valid; }
+    static readonly FlameHistory[] history=new FlameHistory[256];
+    public static Vector3 SteadyFlame(int slot,int node,float seed,float age,Vector3 target){
+      if((uint)slot>=history.Length)return target;
+      var last=history[slot];
+      float dt=age-last.Age;
+      if(last.Valid&&last.Node==node&&last.Seed==seed&&dt>=0&&dt<1)
+        target=Vector3.Lerp(last.Axis,target,1-(float)Math.Exp(-dt*3.2));
+      history[slot]=new FlameHistory{Node=node,Seed=seed,Age=age,Axis=target,Valid=true};
+      return target;
+    }
     static bool flameReported,blastReported,sourceError;
     static void BindSources(Type g,Harmony h,bool check){
       var draw=StaticVoid(g,"DrawPuffs");
@@ -67,9 +79,9 @@ namespace HLML {
           if(!(r>.1f))continue;
           var center=(Vector3)boomPosition.GetValue(boom)-org;
           float opacity=Math.Min(1,(2.35f-t)*1.3f)*intensity;
-          var axis=Vector3.UnitY*r*(2.1f+.45f*Math.Min(1,t));
+          var axis=Vector3.UnitY*r*(2.85f+.64f*Math.Min(1,t));
           Vector3 start=center-axis*.5f;
-          WriteVolume(raw,keys,ids,n++,start,axis,r*1.22f,opacity,t,8.35f,eyePos);
+          WriteVolume(raw,keys,ids,n++,start,axis,r*1.69f,opacity,t,8.35f,eyePos);
           if(!blastReported){Log("Fire volumes | expanding blast submitted");blastReported=true;}
         }
         for(int i=0;i<num&&n<limit&&n-original<70;i++){
@@ -83,14 +95,17 @@ namespace HLML {
           float speed=velocity.Length();if(speed>=11)continue;
           var axis=(Vector3)axisFor.Invoke(null,new object[]{args[0],velocity});
           float length=axis.Length();if(!(length>.12f&&length<500))continue;
+          float age=F(fireAge,fire);
+          axis=SteadyFlame(i,node,F(fireSeed,fire),age,axis);
+          length=axis.Length();if(!(length>.12f))continue;
           float opacity=Math.Min(1,(11-speed)/6)*Math.Min(1,size*3)*Math.Min(1,.35f+F(fireAge,fire)*4);
           float seed=F(fireSeed,fire);seed-=(float)Math.Floor(seed);
           // Keep the flame foot inside the source even as wind bends the column.
           // Source-specific proportions stay fixed across frames.
           float shape=seed*13.37f;shape-=(float)Math.Floor(shape);
-          float extent=1.19f+.28f*shape;
-          WriteVolume(raw,keys,ids,n++,start-axis*.078f,axis*extent,Math.Max(.19f,length*.36f),
-            opacity*intensity,0,7.02f+seed*.96f,eyePos);
+          float extent=1.54f+.25f*shape;
+          WriteVolume(raw,keys,ids,n++,start-axis*.12f,axis*extent,Math.Max(.19f,length*.55f),
+            opacity*intensity,age,7.02f+seed*.96f,eyePos);
           if(!flameReported){Log("Fire volumes | continuous flame submitted");flameReported=true;}
         }
         // Cool detached hot particles within the new fields. Keep airborne
@@ -106,7 +121,7 @@ namespace HLML {
             if(w<=0)continue;
             w=Math.Min(1,2*w);
             if(kindId<1)raw[k+6]*=1-.78f*w;
-            raw[k+5]*=1-(kindId<1?.56f:.67f)*w;break;
+            raw[k+5]*=1-(kindId<1?.64f:.94f)*w;break;
           }
         }
         return n;
