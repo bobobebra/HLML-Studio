@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.4](https://github.com/bobobebra/HLML-Studio/releases/tag/v0.12.4) · Crash report export and sustained fires
+
+- Added **Copy crash report**, enabled by default for single-player. On the results screen or in the flight file, choose JSON or Text and click **Copy all details**.
+- Export available flight recorder samples, cockpit transcripts, spoken lines, events, crash analysis, occupant and rescue details, and news. Review the clipboard contents before sharing.
+- Included the 0.12.3 fire overhaul. Wreck fires have a wider base and slower movement. The mod suppresses overlapping flames, restores native tree flame rendering and retains the smoke settings.
+
+Offline checks passed, including a simulated export with 20,000 samples and GPU tests at all three quality levels. In-game button placement and fire appearance still need confirmation.
+
 ## [0.12.2](https://github.com/bobobebra/HLML-Studio/releases/tag/v0.12.2) · Cinematic fire and explosions
 
 - Widened sustained fires and slowed flame motion. Direction and height changes are smoothed while the base tracks the wreckage.

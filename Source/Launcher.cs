@@ -150,7 +150,7 @@ namespace HLML {
       Directory.SetCurrentDirectory(dir);
       journal=Path.Combine(dir,check?"BuildCheck.log":"Studio.log");
       try {
-        Log("HLML Studio 0.12.2 "+(check?"offline inspection":"launcher"));
+        Log("HLML Studio 0.12.4 "+(check?"offline inspection":"launcher"));
         game=Path.GetFullPath(game);
         Assembly app;
         using(var held=File.OpenRead(game)){
@@ -190,6 +190,7 @@ namespace HLML {
         if(check)BindLabels(g,harmony,true);
 
         tuning=Tuning.Load();
+        if(tuning.ReportCopy||check)BindReportCopy(g,harmony,check);
         if(mode[1]||check)BindAwareness(g,harmony,check);
         if(mode[4]||check){BindEffects(g,harmony,check);BindVolumes(g,harmony,check);}
         if(mode[2]||check)BindSpeed(g,harmony,check);

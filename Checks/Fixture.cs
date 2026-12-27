@@ -404,7 +404,27 @@ public class Fixture {
     Console.WriteLine("Passed multi-material OBJ, negative UVs, custom texture, portable save, reset, projection, runtime mesh colors and index budget.");
     Console.WriteLine("Passed 9 builder/mode combinations, weight and index checks, slot and online filters, file round trip, negative and invalid face indices.");
  }
+ struct TestSample { public long step; public float kt; }
+ static void ReportTests(){
+   var data=new System.Collections.Generic.Dictionary<string,object>();
+   data["firstStep"]=3000L;
+   data["cockpitTranscript"]=new[]{"Mayday \"left\"","line two"};
+   data["blackBox"]=new[]{new TestSample{step=4500,kt=123.5f},new TestSample{step=6000,kt=float.NaN}};
+   string json=Host.FormatFlight(data,false),plain=Host.FormatFlight(data,true);
+   Assert(json.Contains("\"secondsFromFirstSave\":0.5")&&json.Contains("\"kt\":null")&&json.Contains("\"kt\":123.5"),"flight sample JSON");
+   Assert(plain.Contains("Mayday")&&plain.Contains("kt=123.5")&&plain.Contains("step=6000"),"flight sample text");
+ }
  static void FlameTests(){
+   var flags=BindingFlags.NonPublic|BindingFlags.Static;
+   var count=typeof(Host).GetField("runCount",flags);
+   Host.BeginRuns();Host.MarkRun(0,20);Host.MarkRun(1,20);Host.MarkRun(2,26);
+   Assert((int)count.GetValue(null)==3,"adjacent and empty flame runs");
+   Host.MarkRun(3,19);
+   Assert((int)count.GetValue(null)<0,"backwards flame range");
+   Host.BeginRuns();Host.MarkRun(1,26);
+   Assert((int)count.GetValue(null)<0,"missing first flame range");
+   Host.BeginRuns();
+   Assert((int)count.GetValue(null)==0,"clear old runs for particle-only fire");
    var up=Vector3.UnitY;
    Host.SteadyFlame(0,1,.4f,1,up);
    Assert(Host.SteadyFlame(0,1,.4f,1,up*3)==up,"paused flame");
@@ -414,8 +434,9 @@ public class Fixture {
    Assert(Host.SteadyFlame(0,2,.4f,.1f,up)==up,"new source");
    Assert(Host.SteadyFlame(-1,2,.4f,.1f,up)==up,"invalid slot");
  }
- public static int Main(){try{FlameTests();Run();FeatureTests();ResponseTests();RenderTests();RoadTests();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+ public static int Main(){try{ReportTests();FlameTests();Run();FeatureTests();ResponseTests();RenderTests();RoadTests();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
 }
+
 
 
 

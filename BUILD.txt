@@ -1,4 +1,4 @@
-﻿HLML Studio 0.12.2 source
+﻿HLML Studio 0.12.4 source
 Extract in a writable folder on Windows x64 with .NET Framework 4.8 and PowerShell 7. Build from the extracted folder.
 
 & .\Source\Build.ps1

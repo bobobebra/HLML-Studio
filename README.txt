@@ -1,12 +1,12 @@
-﻿HLML STUDIO  /  0.12.2
+﻿HLML STUDIO  /  0.12.4
 Standalone Windows x64 launcher for Hard Landing · unofficial single-player preview
 
-0.12.2 | Wider sustained fires, slower flame motion, larger blasts and warm depth-based surface glow. Shorter added smoke trails.
+0.12.4 | Toggle Copy crash report in Studio. In single-player, click JSON to switch to Text, then Copy all details on the results screen or flight file. Wait for Copied before pasting. Includes recorded samples and available cockpit lines, without audio. Review the report before sharing.
 
 QUICK START
 
 1. Extract the complete ZIP into a writable folder of its own. Leave Hard Landing in its original folder. No files need to be installed in the game directory.
-2. Open HLML.exe, choose Game location and select your existing licensed HardLanding.exe. The launcher checks compatibility and remembers only the location in %LOCALAPPDATA%\HLML\GamePath-0.12.2.txt on this PC.
+2. Open HLML.exe, choose Game location and select your existing licensed HardLanding.exe. The launcher checks compatibility and remembers only the location in %LOCALAPPDATA%\HLML\GamePath-0.12.4.txt on this PC.
 3. Check installation inspects the saved configuration and hook locations without starting the game. Close any running game before launching a new session.
 4. Turn on the features you want and choose Launch modded. Response Control, Enhanced Explosions and Smarter NPC AI start on. Each has its own switch. Use the game's own airline editor for stock aircraft. Unlimited Speed and Aircraft Studio start off.
 5. Exit the game before changing launcher switches. Play original runs the game normally. Runtime hooks last only for that game session. The game's own saves and imported artwork persist.
@@ -29,7 +29,7 @@ ENHANCED EXPLOSIONS
 
 Open Enhanced Explosions > Configure > Volumetric smoke and fire. Select a quality level, choose Save and return, then Launch modded. Restart the game after changing quality. The new shaders run on the existing DirectX 11 particle pass. They sample through individual 3D smoke and flame volumes, with view-dependent absorption, animated turbulence and depth clipping. Overlapping volumes still use the game's particle ordering. They do not form a shared fluid simulation. Very small smoke particles, spray, dust and sparks retain the original shading.
 
-High is the default for fresh installs. Version 0.12.2 softens the transition from sustained flames to smoke and stabilizes the flame base as wind changes. Fires use the live fire position and wind direction to anchor the base, and large explosions have a continuous expanding volume that cools into smoke. The additional fields share the existing particle sorting and lighting pass. The original game determines which fire sources remain active.
+High is the default for fresh installs. Version 0.12.3 replaces overlapping wreck flame sprites with a wide fire bed and slowly rolling peaks. Burning trees use their original shader. Fires use the live fire position and wind direction to anchor the base, and large explosions have a continuous expanding volume that cools into smoke. The additional fields share the existing particle sorting and lighting pass. The original game determines which fire sources remain active.
 
 Balanced uses up to 9 samples per ray. Fast uses up to 6. High uses up to 15. Distant effects use fewer samples. Use Fast or reduce particle density if overlapping plumes slow the game. Off restores original shading and keeps the extra explosion particles. Turn off Enhanced Explosions to disable both changes.
 
@@ -59,7 +59,7 @@ Check installation reads game metadata without running the game. It checks compa
 
 WHAT IS INCLUDED
 
-The launcher requires .NET Framework 4.8 and the supported Windows build of Hard Landing. It uses Harmony 2.3.6. No game executable, game assets, license key, activation installer, graphics injector or ReShade installation is included. Normal game licensing still applies. Select the actual game EXE, not a shortcut. HLML 0.12.2 recognizes two exact builds. Check installation reports the build fingerprint and the number of aircraft slots in BuildCheck.log. Other builds need a new compatibility pass. The launcher does not update, patch or replace the EXE on disk.
+The launcher requires .NET Framework 4.8 and the supported Windows build of Hard Landing. It uses Harmony 2.3.6. No game executable, game assets, license key, activation installer, graphics injector or ReShade installation is included. Normal game licensing still applies. Select the actual game EXE, not a shortcut. HLML 0.12.4 recognizes two exact builds. Check installation reports the build fingerprint and the number of aircraft slots in BuildCheck.log. Other builds need a new compatibility pass. The launcher does not update, patch or replace the EXE on disk.
 
 AIRCRAFT
 

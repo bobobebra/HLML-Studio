@@ -11,12 +11,23 @@ namespace HLML {
     readonly CheckBox[] enabled=new CheckBox[5];
     readonly Label[] summaries=new Label[5];
     Button play;
+    CheckBox report;
     bool loading;
     public Home(){
       Setup("HLML   /   Hard Landing",720,748);
       TextAt(this,"HLML",26,13,116,48,23,aqua,true);
       TextAt(this,"Hard Landing",144,20,245,34,14,white,true);
-      TextAt(this,"STUDIO   /   0.12.2",562,21,130,32,10,muted,true).TextAlign=ContentAlignment.MiddleRight;
+      TextAt(this,"STUDIO   /   0.12.4",562,21,130,32,10,muted,true).TextAlign=ContentAlignment.MiddleRight;
+      report=new CheckBox{Bounds=new Rectangle(345,20,211,34),Text="Copy crash report",ForeColor=aqua,AccessibleName="Enable copy all details in crash reports"};
+      Controls.Add(report);
+      report.CheckedChanged+=delegate{
+        if(loading)return;
+        try{
+          var t=Tuning.Load();t.ReportCopy=report.Checked;
+          SaveMode(enabled[0].Checked,enabled[1].Checked,enabled[2].Checked,Studio.Rate(),enabled[3].Checked,enabled[4].Checked,t);
+          RefreshState();Status(t.ReportCopy?"Use Copy all details on the report. Click JSON to switch to text.":"Report copying disabled.");
+        }catch(Exception e){RefreshState();Status(e.Message);}
+      };
       Card(3,76,"Response Control",delegate{return new DispatchWindow();});
       Card(4,173,"Enhanced Explosions",delegate{return new TuneWindow(true);});
       Card(1,270,"Smarter NPC AI",delegate{return new TuneWindow(false);});
@@ -94,7 +105,7 @@ namespace HLML {
       for(int i=0;i<5;i++){
         enabled[i].Checked=opts[i];enabled[i].Text=opts[i]?"On":"Off";enabled[i].ForeColor=opts[i]?aqua:muted;
       }
-      loading=false;
+      report.Checked=Tuning.Load().ReportCopy;loading=false;
       try{
         var v=Settings.Read(Settings.FileName);
         summaries[3].Text=string.Format("Fire {0}   /   EMS {1}   /   Police {2}   /   Air {3}",v.Counts[0],v.Counts[1],v.Counts[2],v.Helicopters);
@@ -104,7 +115,7 @@ namespace HLML {
       catch{summaries[0].Text="Configure to restore an aircraft";}
       var tune=Tuning.Load();
       summaries[1].Text=tune.Summary(false);summaries[4].Text=tune.Summary(true);
-      play.Enabled=Array.Exists(opts,x=>x);play.Text=play.Enabled?"Launch modded":"Enable a mod to launch";
+      play.Enabled=report.Checked||Array.Exists(opts,x=>x);play.Text=play.Enabled?"Launch modded":"Enable a mod to launch";
       Status(File.Exists(Portable.Game)?"Linked   /   "+Path.GetFileName(Path.GetDirectoryName(Portable.Game))+"   /   "+Path.GetFileName(Portable.Game):"Select your installed HardLanding.exe using Game location.");
     }
     void ChooseGame(){

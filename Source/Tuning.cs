@@ -8,12 +8,15 @@ namespace HLML {
     internal static readonly int[] Max={1200,700,45,180,180,200,3};
     internal static readonly int[] Min={0,0,2,30,0,0,0};
     internal readonly int[] Values={620,340,12,100,100,100,3};
+    public bool ReportCopy=true;
     public int Peds{get{return Values[0];}}
     public int Cars{get{return Values[1];}}
     public int Seconds{get{return Values[2];}}
     public static Tuning Load(){
       var t=new Tuning();
       if(File.Exists("Studio.ini"))foreach(var s in File.ReadAllLines("Studio.ini")){
+        if(s.Trim()=="ReportCopy=0")t.ReportCopy=false;
+        if(s.Trim()=="ReportCopy=1")t.ReportCopy=true;
         var parts=s.Split('=');int i=Array.IndexOf(Keys,parts[0]),n;
         if(i>=0&&parts.Length==2&&int.TryParse(parts[1],out n))t.Values[i]=Math.Max(Min[i],Math.Min(n,Max[i]));
       }
@@ -24,7 +27,7 @@ namespace HLML {
         "People "+Peds+" m   /   Drivers "+Cars+" m   /   "+Seconds+" sec";
     }
     public string Text(){
-      string text="";for(int i=0;i<Keys.Length;i++)text+=Keys[i]+"="+Values[i]+"\r\n";return text;
+      string text="ReportCopy="+(ReportCopy?"1":"0")+"\r\n";for(int i=0;i<Keys.Length;i++)text+=Keys[i]+"="+Values[i]+"\r\n";return text;
     }
   }
   sealed class TuneWindow:StudioWindow {
