@@ -1,15 +1,35 @@
-﻿HLML STUDIO  /  0.12.4
+HLML STUDIO  /  0.14
 Standalone Windows x64 launcher for Hard Landing · unofficial single-player preview
 
-0.12.4 | Toggle Copy crash report in Studio. In single-player, click JSON to switch to Text, then Copy all details on the results screen or flight file. Wait for Copied before pasting. Includes recorded samples and available cockpit lines, without audio. Review the report before sharing.
+0.14 | Volumetric fire and smoke overhaul. Open Enhanced Explosions > Configure to choose a graphics preset. High is the default. Save and return, then restart the game.
 
 QUICK START
 
 1. Extract the complete ZIP into a writable folder of its own. Leave Hard Landing in its original folder. No files need to be installed in the game directory.
-2. Open HLML.exe, choose Game location and select your existing licensed HardLanding.exe. The launcher checks compatibility and remembers only the location in %LOCALAPPDATA%\HLML\GamePath-0.12.4.txt on this PC.
+2. Open HLML.exe, choose Game location and select your existing licensed HardLanding.exe. The launcher checks compatibility and remembers only the location in %LOCALAPPDATA%\HLML\GamePath-0.13.txt on this PC.
 3. Check installation inspects the saved configuration and hook locations without starting the game. Close any running game before launching a new session.
 4. Turn on the features you want and choose Launch modded. Response Control, Enhanced Explosions and Smarter NPC AI start on. Each has its own switch. Use the game's own airline editor for stock aircraft. Unlimited Speed and Aircraft Studio start off.
 5. Exit the game before changing launcher switches. Play original runs the game normally. Runtime hooks last only for that game session. The game's own saves and imported artwork persist.
+
+ENHANCED EXPLOSIONS AND FIRE
+
+Open Enhanced Explosions > Configure. Pick a graphics preset: Off, Performance, Balanced, High, Ultra or Custom. Choose Save and return, then Launch modded. Restart the game after changing settings. The extra vertex and pixel shaders run on the existing DirectX 11 particle pass and the normal-camera post pass. They compile in memory against your installed game. No replacement game files or downloaded shader packs are needed.
+
+High is the default for fresh installs: 12 ray samples, 3 self-shadow taps and up to 128 custom volumes. Performance uses 5 / 1 / 48. Balanced uses 8 / 2 / 80. Ultra uses 18 / 4 / 176. Custom exposes ray samples 4-24, shadow samples 0-5, volume budget 16-192, heat distortion, fire light, smoke persistence, burning debris, fire detail, smoke detail and self-shadowing. Particle density, smoke volume and ember count are also adjustable. Older Studio.ini files migrate automatically: VolumeQuality 0, 1, 2, 3 become Off, Performance, Balanced, High. Turning Enhanced Explosions off disables all extra effects. Preset Off keeps the original shading and lighting while retaining extra explosion particles.
+
+Volumetric fire replaces the game's wreck and tree flame cards. Wreck and structure fires form wide, turbulent, soot-absorbing flames with multiple tongues. Aircraft engine fires are compact and boiling instead of a smooth exhaust jet. Tree and vegetation fires fill the crown with broken flame tongues and gaps. Burning fuel pools use low, wind-leaning sheet flames with an amber base, orange body and heavy soot. Each fire type is depth-clipped and ray-marched in 3D, not drawn as a flat camera-facing sprite. The game remains the authority on which fires exist, how much fuel burns and when crews extinguish them.
+
+Stationary impacts can leave short ground fires and keep emitting smoke for tens of seconds. The volume fades when overlapping game fires are cleared. Lit fuel spills become burning pools before and after the game converts them into ground fires. Burning chunks thrown by the game carry their own flame envelopes and ember trails.
+
+Explosions use a short white-hot ignition core, a fast-expanding rolling fireball, dark soot shell and cooling smoke. Big blasts schedule delayed secondary pops. Blast centres inherit velocity, then follow momentum, heavy-core gravity, buoyancy, drag and wind. Air bursts rise without a ground shock ring; surface bursts spread a dust ring. This changes appearance only, not blast damage, debris physics, flight or dispatch.
+
+Smoke preserves the game's original smoke particles for existing smoke, spray and dust. Explosion and fire smoke trails last much longer than before and also emit large volumetric smoke columns that move with wind, expand and thin with age. Scattering includes sun forward-scatter, sky ambient, local fire lighting and light-march self-shadowing. Fire volumes absorb light toward the sun/key light and are self-shadowed along the view ray. Finer smoke particles keep the original shader.
+
+Dynamic fire and explosion lighting uses the game's twelve local-light slots. Low-value decorative lights are replaced first, while cockpit and landing lights keep reserved slots. Fire, pool, debris, tree and explosion lights illuminate nearby terrain, aircraft, buildings and smoke in daylight as well as at night. Explosion flashes fade with the fireball. Fire volume heat markers drive screen-space heat distortion in the normal camera, with depth rejection so foreground objects stay sharp; security, phone and TV cameras keep their stock image.
+
+If a scene has more game fire or tree sources than the active volume budget, HLML keeps the original flame cards for those sources and uses the custom budget for explosions, pools, wreck fires, debris and smoke, so no fire disappears. Adaptive performance watches smoothed frame time after the first dozen frames. If it stays above about 20 ms, it lowers the shader tier or volume budget and logs Adaptive quality. Fast frames can restore it. It never changes gameplay. Default High targets an NVIDIA RTX 5060 at 1080p-1440p; use Balanced or Performance for very large forest fires or slower GPUs. Volumetric self-shadowing can be switched off in Custom without disabling the fire.
+
+Check installation compiles every shader variant plus the heat post shader. During play look in Studio.log for "Volume | compiled", "Volume | HLVolumeVS and HLVolumePS bound to particle pass", "Fire volumes | ... custom volumes submitted", "Explosion | seeded" and "FX | blasts=...". If shader creation fails, the game's native particle visuals are retained and the reason is logged. A positive log count confirms emission, not final picture quality. Open log shows Studio.log or BuildCheck.log. Check installation cannot verify in-game appearance, frame rate or NVIDIA driver behaviour.
 
 RESPONSE CONTROL
 
@@ -25,20 +45,6 @@ Use Save and return, then restart the game. Previous settings go to Backups. To 
 
 Open log after a crash. Road dispatch and Approach show selected entries and how fire engines were split. Plan built counts planned units. Fleet tracks active vehicles and helicopters. Vehicle render shows accepted bodies and available drawing slots. A nearby convoy should report a positive requested count and missing=0. Only an in-game check can confirm the picture and traffic movement.
 
-ENHANCED EXPLOSIONS
-
-Open Enhanced Explosions > Configure > Volumetric smoke and fire. Select a quality level, choose Save and return, then Launch modded. Restart the game after changing quality. The new shaders run on the existing DirectX 11 particle pass. They sample through individual 3D smoke and flame volumes, with view-dependent absorption, animated turbulence and depth clipping. Overlapping volumes still use the game's particle ordering. They do not form a shared fluid simulation. Very small smoke particles, spray, dust and sparks retain the original shading.
-
-High is the default for fresh installs. Version 0.12.3 replaces overlapping wreck flame sprites with a wide fire bed and slowly rolling peaks. Burning trees use their original shader. Fires use the live fire position and wind direction to anchor the base, and large explosions have a continuous expanding volume that cools into smoke. The additional fields share the existing particle sorting and lighting pass. The original game determines which fire sources remain active.
-
-Balanced uses up to 9 samples per ray. Fast uses up to 6. High uses up to 15. Distant effects use fewer samples. Use Fast or reduce particle density if overlapping plumes slow the game. Off restores original shading and keeps the extra explosion particles. Turn off Enhanced Explosions to disable both changes.
-
-The shader extension compiles in memory against your installed game. No replacement game files or downloaded shader packs are needed. Check installation tests compilation. During a single-player session look in Studio.log for "Volume | D3D11 shader pair created" and "Volume | VPuff and PPuff replacements bound to particle pass". These confirm binding. Fire volumes log entries report when an expanding blast or continuous flame enters the draw list. Check the actual scene for appearance and performance. If shader creation fails, HLML retains the native visuals.
-
-Choose Configure to adjust particle density, smoke volume and spark count. The effect adds a hot core, expanding flame lobes, moving sparks, ground dust for low bursts and a continuous stream of rising smoke over 3.55 seconds. Surface glow uses visible depth and does not cast shadows. Extra effects leave 480 particle slots free. Crowded scenes can show fewer extras. This mod does not change blast damage, debris physics or emergency dispatch.
-
-For better performance try density 60, smoke 65 and sparks 50. Smoke or sparks at zero disables that extra layer. Turn the whole card off for the original visuals. Open log shows initial particle counts for early bursts. A positive count confirms emission, not final visibility.
-
 SMARTER NPC AI
 
 This switch works independently of Response Control and Enhanced Explosions. In single-player, active pedestrians can flee the nearest audible blast with an individual reaction delay. Drivers approaching danger slow or stop. Departing drivers keep normal speed logic. The game decides which civilians to simulate.
@@ -53,13 +59,17 @@ Turn on Unlimited Speed and open Configure. Enter how many percentage points of 
 
 Use the game's normal keyboard throttle controls. Hold Page Up or + beyond full power with both throttles together. Release to hold. Hold Page Down or - to reduce the boost, then continue normally. Above 100% the flight HUD throttle label shows a number. For a quick check, watch the label increase, release and then reduce it. The game still models drag, structural damage and engine failures. The mod provides extra forward force using the running engine's peak thrust during the boost. It does not set an airspeed. Numbers are finite and extreme settings can break the aircraft or destabilize physics. Helicopters, automatic thrust, reverse and online modes are excluded. Changing aircraft or leaving full throttle clears the extra thrust.
 
+COPY A CRASH REPORT
+
+Leave Copy crash report checked in Studio and launch modded single-player. On the results screen or in the flight file, click JSON to switch to Text or click Text to switch back. Select Copy all details, wait for the copied confirmation, then paste into a file or editor. JSON uses the hlml.flight.v1 schema. The blackBox array uses 3,000 steps per second and includes elapsed seconds when the first save is available. The game may have no recordings for some sections. Audio is excluded. Review the text before sharing.
+
 GAME BUILDS
 
 Check installation reads game metadata without running the game. It checks compatibility only. The 24-aircraft EXE is unsigned. Launch modded asks you to trust that exact build for the current session. Check the displayed path and source before choosing Yes. This permits .NET to load that file even when Windows has marked it as downloaded. No is the default and cancels launch. The loader keeps the download mark and leaves Windows security settings unchanged. Your earlier game selection is kept separately. Select Game location to switch between compatible releases.
 
 WHAT IS INCLUDED
 
-The launcher requires .NET Framework 4.8 and the supported Windows build of Hard Landing. It uses Harmony 2.3.6. No game executable, game assets, license key, activation installer, graphics injector or ReShade installation is included. Normal game licensing still applies. Select the actual game EXE, not a shortcut. HLML 0.12.4 recognizes two exact builds. Check installation reports the build fingerprint and the number of aircraft slots in BuildCheck.log. Other builds need a new compatibility pass. The launcher does not update, patch or replace the EXE on disk.
+The launcher requires .NET Framework 4.8 and the supported Windows build of Hard Landing. It uses Harmony 2.3.6. No game executable, game assets, license key, activation installer, graphics injector or ReShade installation is included. Normal game licensing still applies. Select the actual game EXE, not a shortcut. HLML 0.14 recognizes two exact builds. Check installation reports the build fingerprint and the number of aircraft slots in BuildCheck.log. Other builds need a new compatibility pass. The launcher does not update, patch or replace the EXE on disk. HLML's own fire and post shader extensions are compiled in memory against the game's loaded shader source; no game shader files are shipped in the ZIP.
 
 AIRCRAFT
 
@@ -89,9 +99,14 @@ SHARING
 
 Save aircraft as creates a standalone .hlplane data file for people who already have Studio. It contains geometry, colour definitions and fit settings. Only share aircraft for which you have permission. Save and return activates the edited model locally. Backups of previous active models are kept in Backups. Restore Kestrel brings back the included original design.
 
-Share ZIP creates a new portable loader bundle with your current design, mode switches, response and throttle settings. The exporter uses an explicit list of files. It does not collect the game, game folder, license, local path, logs or backups. Send only the exported ZIP. The recipient must obtain their own game and select it. No network download or account password is required by Studio.
-
+Share ZIP creates a new portable loader bundle with your current design, mode switches, response, throttle and graphics settings. The exporter uses an explicit list of files. It does not collect the game, game folder, license, local path, logs or backups. Send only the exported ZIP. The recipient must obtain their own game and select it. No network download or account password is required by Studio. Do not publish a release ZIP without approval; verify its manifest first.
 
 DIAGNOSTICS
 
-Open log shows the most recently written Studio.log or BuildCheck.log. Check installation inspects game metadata and compiles the volume shaders without starting gameplay. During play look for Exterior applied, Road dispatch and Unlimited Speed messages. Check installation cannot verify rendering, flight behaviour or activation. If something goes wrong, disable the affected feature and restart.
+Open log shows the most recently written Studio.log or BuildCheck.log. Check installation inspects game metadata and compiles the volume and post shaders without starting gameplay. During play look for Exterior applied, Road dispatch, Unlimited Speed, Volume, Explosion and FX messages. Check installation cannot verify rendering, flight behaviour, frame rate or activation. If something goes wrong, disable the affected feature and restart.
+
+0.13.1 fixes spinning fire, drifting debris flames and floating afterfires. Smoke and blast shaders are unchanged.
+
+0.13.2 increases flame speed, gives fuel pools amber flames and darker smoke, and enlarges the initial fireball and flash.
+
+0.14: GPU flow on High and Ultra. The temperature and velocity field is shared. Lower presets use procedural flames. No aircraft mesh collisions.

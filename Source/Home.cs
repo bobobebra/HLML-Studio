@@ -17,7 +17,7 @@ namespace HLML {
       Setup("HLML   /   Hard Landing",720,748);
       TextAt(this,"HLML",26,13,116,48,23,aqua,true);
       TextAt(this,"Hard Landing",144,20,245,34,14,white,true);
-      TextAt(this,"STUDIO   /   0.12.4",562,21,130,32,10,muted,true).TextAlign=ContentAlignment.MiddleRight;
+      TextAt(this,"STUDIO   /   0.14",562,21,130,32,10,muted,true).TextAlign=ContentAlignment.MiddleRight;
       report=new CheckBox{Bounds=new Rectangle(345,20,211,34),Text="Copy crash report",ForeColor=aqua,AccessibleName="Enable copy all details in crash reports"};
       Controls.Add(report);
       report.CheckedChanged+=delegate{

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.14 · GPU fire and volumetric effects
+
+- Volumetric fire, smoke and explosions with configurable graphics presets. High is the default.
+- High and Ultra use a shared Direct3D 11 fluid simulation for wreckage, engine and fuel fires. Flame bases are rounded and attached to live fire sources.
+- Larger fireballs, stronger flash lighting, amber fuel fires and darker fuel smoke.
+- Includes the 0.13 development series. Removed orbiting satellite flames and switched fuel beds from blue to amber.
+
+## 0.13 · Volumetric fire, cinematic explosions and graphics presets (source candidate)
+
+- Replaced native wreck and tree flame cards with custom volumetric ray-marched fire. New kernels cover wreck/structure fires, aircraft engine fires, burning fuel pools, tree/vegetation crown fires, burning debris, explosion fireballs and long-lived dispersing smoke.
+- Reworked flame movement with buoyant 3D turbulence and domain warping instead of scrolling flame patterns. Aircraft engine fires use compact, boiling, sooty shapes rather than a long smooth exhaust jet.
+- Added persistent wreckage fires with satellite fire beds, long-lived smoke columns and game-fire linking so they fade after firefighting clears the wreck.
+- Added realistic burning fuel pools for lit game spills and ground fires, including wind lean, blue-base/yellow-orange flame sheets, soot and pool lighting.
+- Added cinematic explosions: ignition flash core, fast expanding rolling fireball, soot shell, ground dust shock ring, secondary explosions and heavy-core momentum, gravity, buoyancy, drag and wind physics. Air bursts skip the ground ring.
+- Added burning debris envelopes and ember fans on the game's own flying chunks, with extended smoke trails.
+- Extended smoke trail emission and lifetime substantially while preserving stock smoke puffs and stock `PPuff` shading for particles outside the new volumes. When a scene exceeds the volume budget, native flame cards are kept as a fallback so no fire disappears.
+- Added atmospheric dispersion, forward light scattering and short volumetric light-march self-shadowing in smoke; soot self-absorption and self-shadowing in fire.
+- Replaced native fire lights with prioritised dynamic fire, explosion, fuel-pool, burning-debris and tree lights that illuminate terrain, objects and smoke in daylight and at night.
+- Added screen-space heat distortion in the normal-camera post pass using depth rejection, local-light heat markers and subtle colour separation. News/security/phone camera modes retain stock output.
+- Added graphics presets: Off, Performance, Balanced, High (default), Ultra and Custom with configurable ray samples, self-shadow samples, volume budget, heat distortion, light boost, smoke persistence, burning debris, fire detail and smoke detail. Legacy `VolumeQuality` values migrate automatically.
+- Added adaptive performance scaling that reduces visual shader tier or volume budget when smoothed frame time stays high, without changing gameplay.
+- Kept crash report export, Response Control, Smarter NPC AI, Unlimited Speed, Aircraft Studio and all 0.12.4 source/check flows.
+- Earlier development builds were tested on Linux. See the 0.14 notes for Windows checks.
+
 ## [0.12.4](https://github.com/bobobebra/HLML-Studio/releases/tag/v0.12.4) · Crash report export and sustained fires
 
 - Added **Copy crash report**, enabled by default for single-player. On the results screen or in the flight file, choose JSON or Text and click **Copy all details**.

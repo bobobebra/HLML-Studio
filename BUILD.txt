@@ -1,10 +1,14 @@
-﻿HLML Studio 0.12.4 source
+HLML Studio 0.14 source
 Extract in a writable folder on Windows x64 with .NET Framework 4.8 and PowerShell 7. Build from the extracted folder.
 
 & .\Source\Build.ps1
+
+The build embeds README.txt, Source\Kestrel.hlplane, Source\Flow.hlsl, Source\Volume.hlsl and Source\Post.hlsl into HLML.exe. No game files are bundled.
 
 Run all synthetic tests and audit a test export without the game. The staging folder must be new and outside the source tree.
 
 & .\Test-HLML.ps1 -SourceRoot $PWD.Path -Stage (Join-Path (Split-Path $PWD.Path) ([guid]::NewGuid().ToString('N')))
 
-Use Share ZIP for a distributable player archive. Keep the Harmony license with 0Harmony.dll.
+Pass -GameExe C:\path\to\HardLanding.exe to additionally run the in-memory metadata and shader compile check against your installed game. It does not launch gameplay.
+
+Use Share ZIP for a distributable player archive, or choose Export in Studio. Keep the Harmony license with 0Harmony.dll. Review the archive manifest and test results before publishing

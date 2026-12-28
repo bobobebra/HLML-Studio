@@ -150,7 +150,7 @@ namespace HLML {
       Directory.SetCurrentDirectory(dir);
       journal=Path.Combine(dir,check?"BuildCheck.log":"Studio.log");
       try {
-        Log("HLML Studio 0.12.4 "+(check?"offline inspection":"launcher"));
+        Log("HLML Studio 0.14 "+(check?"offline inspection":"launcher"));
         game=Path.GetFullPath(game);
         Assembly app;
         using(var held=File.OpenRead(game)){
@@ -186,7 +186,7 @@ namespace HLML {
           if(!updated && design.Slot>=22 && mode[0])throw new InvalidDataException("Choose a donor available on the 22-aircraft game build.");
           Log("Aircraft: "+design.Name+" | select "+Aircraft.Slots[design.Slot]+" | "+design.Tri.Count/3+" custom triangles");
         }
-        var harmony=new Harmony("local.hlml.studio.012");
+        var harmony=new Harmony("local.hlml.studio.013");
         if(check)BindLabels(g,harmony,true);
 
         tuning=Tuning.Load();
@@ -196,7 +196,7 @@ namespace HLML {
         if(mode[2]||check)BindSpeed(g,harmony,check);
         if(mode[3]||check)BindResponse(g,harmony,check);
         if(check){
-          Log("OK: 3 exterior assembly sites. Mesh, throttle, dispatch and render checks passed. Offline checks only. Game entry point not invoked.");return 0;
+          Log("OK: 3 exterior assembly sites. Mesh, throttle, dispatch, FX signatures and shader compile checks passed. Offline checks only. Game entry point not invoked.");return 0;
         }
         if(mode[0]){
           harmony.Patch(init,transpiler:new HarmonyMethod(typeof(Host),"Exterior"));

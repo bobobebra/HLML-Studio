@@ -81,9 +81,9 @@ namespace HLML {
   }
 
   internal static class Portable {
-    public const string Version="0.12.4";
-    public const string Bundle="HLML-Studio-0.12.4.zip";
-    static readonly string LocalFile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"HLML","GamePath-0.12.4.txt");
+    public const string Version="0.14";
+    public const string Bundle="HLML-Studio-0.14.zip";
+    static readonly string LocalFile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"HLML","GamePath-0.14.txt");
     public static string Game {
       get {
         string path=File.Exists(LocalFile)?LocalFile:Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.4.1.txt");
@@ -98,6 +98,10 @@ namespace HLML {
         if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.1.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.1.txt");
         if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.2.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.2.txt");
         if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.3.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.3.txt");
+        if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.4.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.12.4.txt");
+        if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.13.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.13.txt");
+        if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.13.1.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.13.1.txt");
+        if(!File.Exists(LocalFile)&&File.Exists(Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.13.2.txt")))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath-0.13.2.txt");
         if(!File.Exists(path))path=Path.Combine(Path.GetDirectoryName(LocalFile),"GamePath.txt");
         return File.Exists(path)?File.ReadAllText(path).Trim():"";
       }

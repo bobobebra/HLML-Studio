@@ -434,7 +434,55 @@ public class Fixture {
    Assert(Host.SteadyFlame(0,2,.4f,.1f,up)==up,"new source");
    Assert(Host.SteadyFlame(-1,2,.4f,.1f,up)==up,"invalid slot");
  }
- public static int Main(){try{ReportTests();FlameTests();Run();FeatureTests();ResponseTests();RenderTests();RoadTests();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+ static void FxTests(){
+   // 0.13 deterministic volumetric FX math.
+   float peak=30f,life=4f;
+   Assert(FxMath.BlastRadius(peak,0,life)<FxMath.BlastRadius(peak,.4f,life),"blast grows");
+   Assert(FxMath.BlastRadius(peak,.4f,life)<FxMath.BlastRadius(peak,life,life),"blast reaches peak");
+   Assert(FxMath.BlastRadius(peak,100,life)<=peak+.001f&&FxMath.BlastRadius(peak,100,life)>.9f*peak,"blast bound");
+   Vector3 p=new Vector3(0,100,0),v=new Vector3(-6,-7,0);
+   for(int i=0;i<240;i++)FxMath.BlastStep(ref p,ref v,1f+i/60f,life,true,80f,peak,new Vector3(5,0,0),1f/60f);
+   Assert(p.Y>100.5f&&p.X>-1.5f&&v.X>1f,"airborne momentum, gravity, buoyancy and wind");
+   Vector3 gp=new Vector3(0,.2f,0),gv=new Vector3(4,-9,0);
+   FxMath.BlastStep(ref gp,ref gv,.05f,life,false,3f,peak,Vector3.Zero,1f/60f);
+   Assert(gp.Y>=3f-.001f&&gv.Y>=0f,"surface blast floor");
+   Vector3 sp=new Vector3(0,10,0),sv=new Vector3(1,2,0);float sr=3f,ss=3f;Vector3 sa=Vector3.UnitY;
+   for(int i=0;i<600;i++)FxMath.SmokeStep(ref sp,ref sv,ref sr,ref ss,ref sa,1f+i/60f,30f,3f,3f,new Vector3(4,0,0),1f/60f);
+   Assert(sp.X>10f&&sp.Y>10f&&sr>4.5f&&ss>4.5f&&sa.Y>.5f,"smoke drift and dispersion");
+   Assert(FxMath.SmokeOpacity(.8f,.02f,20f)<FxMath.SmokeOpacity(.8f,1f,20f)&&FxMath.SmokeOpacity(.8f,1f,20f)>FxMath.SmokeOpacity(.8f,17f,20f),"smoke opacity curve");
+   Assert(FxMath.Sat(-1f)==0f&&FxMath.Sat(2f)==1f&&Math.Abs(FxMath.Smooth(0,1,.5f)-.5f)<1e-5f,"easing helpers");
+
+   // Graphics presets, custom values and 0.12.x migration.
+   var high=new Tuning();
+   Assert(high.Preset==3&&high.RaySteps==12&&high.ShadowSteps==3&&high.MaxVolumes==128&&high.LegacyVolumeQuality==3,"high defaults");
+   int[] steps={4,5,8,12,18},vols={20,48,80,128,176};
+   for(int preset=0;preset<=4;preset++){
+     high.SetPreset(preset);
+     Assert(high.Preset==preset&&high.RaySteps==steps[preset]&&high.MaxVolumes==vols[preset],"preset "+preset);
+     var fq=new FxSettings();fq.Configure(high);
+     if(preset==0)Assert(!fq.VolumesEnabled&&fq.ActiveTier==-1&&fq.ActiveMaxVolumes==0,"off preset");
+     else Assert(fq.VolumesEnabled&&fq.ActiveTier==preset-1&&fq.ActiveShader==preset-1&&fq.ActiveRaySteps==steps[preset]&&fq.ActiveMaxVolumes==vols[preset],"fx settings preset "+preset);
+   }
+   high.SetPreset(5);high.Values[7]=20;high.Values[8]=4;high.Values[15]=180;high.Values[13]=0;
+   var custom=new FxSettings();custom.Configure(high);
+   Assert(custom.ActiveTier==4&&custom.ActiveRaySteps==20&&custom.ActiveShadowSteps==0&&custom.ActiveMaxVolumes==180,"custom settings and shadow toggle");
+   custom.CustomCompiled=true;custom.ApplyTier(4);Assert(custom.ActiveShader==4,"compiled custom shader selection");
+   custom.ApplyTier(2);Assert(custom.ActiveShader==2&&custom.ActiveRaySteps==12&&custom.ActiveMaxVolumes==128,"adaptive tier metadata");
+   custom.Throttle=.6f;custom.ApplyTier(0);Assert(custom.ActiveMaxVolumes<48,"adaptive volume throttle");
+   var ini=File.ReadAllText("Studio.ini");
+   try{
+     File.WriteAllText("Studio.ini","Response=1\nVolumeQuality=1\n");
+     var legacy=Tuning.Load();Assert(legacy.Preset==1&&legacy.RaySteps==5&&legacy.MaxVolumes==48,"volume quality 1 migration");
+     File.WriteAllText("Studio.ini","Response=1\nVolumeQuality=0\n");Assert(Tuning.Load().Preset==0,"legacy off migration");
+     File.WriteAllText("Studio.ini","Response=1\nVolumeQuality=2\n");var lb=Tuning.Load();Assert(lb.Preset==2&&lb.RaySteps==8,"legacy balanced migration");
+     File.WriteAllText("Studio.ini","Response=1\nQualityPreset=4\nRaySteps=4\nMaxVolumes=20\n");var u=Tuning.Load();Assert(u.Preset==4&&u.RaySteps==18&&u.MaxVolumes==176,"preset overrides stale values");
+     File.WriteAllText("Studio.ini","Response=1\nQualityPreset=5\nRaySteps=20\nMaxVolumes=180\nDebris=150\nDistortion=0\n");var c=Tuning.Load();Assert(c.Preset==5&&c.RaySteps==20&&c.MaxVolumes==180&&c.Debris==150&&c.Distortion==0,"custom tuning load");
+     File.WriteAllText("Studio.ini","Response=1\nQualityPreset=99\nRaySteps=99\nShadowSteps=-4\nMaxVolumes=999\nSmokeLife=1\n");var b=Tuning.Load();Assert(b.Preset==5&&b.RaySteps==24&&b.ShadowSteps==0&&b.MaxVolumes==192&&b.SmokeLife==50,"new tuning clamps");
+     Assert(b.Text().Contains("QualityPreset=5")&&b.Text().Contains("VolumetricShadows=1")&&b.Text().Contains("VolumeQuality=3"),"new keys saved");
+   }finally{File.WriteAllText("Studio.ini",ini);}
+   Console.WriteLine("Passed 0.13 FX math, dispersion, presets, custom overrides, adaptive metadata and migration checks.");
+ }
+ public static int Main(){try{ReportTests();FlameTests();FxTests();Run();FeatureTests();ResponseTests();RenderTests();RoadTests();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
 }
 
 
